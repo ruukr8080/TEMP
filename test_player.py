@@ -15,7 +15,7 @@ class PlayerTests(unittest.TestCase):
             {"url": "https://example.org/audio"},
         ]
         run.return_value.returncode = 0
-        player.play("아이유 밤편지", False)
+        player.play("아이유 밤편지", False, remember=False)
         self.assertEqual(extract.call_args_list[0].args, ("ytsearch1:아이유 밤편지",))
         extract.assert_called_with("https://www.youtube.com/watch?v=test", download=False)
         self.assertEqual(run.call_args.args[0][0], "ffplay")
@@ -25,7 +25,7 @@ class PlayerTests(unittest.TestCase):
     def test_browser(self, launch, ydl):
         extract = ydl.return_value.__enter__.return_value.extract_info
         extract.return_value = {"entries": [{"id": "test"}]}
-        player.play("밤편지", True)
+        player.play("밤편지", True, remember=False)
         launch.assert_called_once_with("https://www.youtube.com/watch?v=test")
         extract.assert_called_once()
 
